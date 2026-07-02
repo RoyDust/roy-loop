@@ -13,6 +13,12 @@
 
 ## 安装
 
+要求：
+
+- 已安装 `git`
+- agent 能读取本地 `SKILL.md`
+- 如需门禁脚本，agent 运行环境需要能执行 bash
+
 ### Claude Code
 
 全局安装（所有项目可用）：
@@ -31,9 +37,46 @@ chmod +x <项目根>/.claude/skills/roy-loop/scripts/*.sh <项目根>/.claude/sk
 
 ### Codex
 
+安装到 Codex / agents skill 目录：
+
 ```bash
 git clone https://github.com/RoyDust/roy-loop.git ~/.agents/skills/roy-loop
 chmod +x ~/.agents/skills/roy-loop/scripts/*.sh ~/.agents/skills/roy-loop/hooks/*.sh
+```
+
+如果你的 Codex 配置使用 `~/.codex/skills`：
+
+```bash
+git clone https://github.com/RoyDust/roy-loop.git ~/.codex/skills/roy-loop
+chmod +x ~/.codex/skills/roy-loop/scripts/*.sh ~/.codex/skills/roy-loop/hooks/*.sh
+```
+
+### 安装后验证
+
+```bash
+test -f ~/.claude/skills/roy-loop/SKILL.md || test -f ~/.agents/skills/roy-loop/SKILL.md || test -f ~/.codex/skills/roy-loop/SKILL.md
+```
+
+任选一个 agent 提示：
+
+```text
+使用 roy-loop 规划：做一个最小待办应用，只先产出任务书，不要实现。
+```
+
+预期行为：agent 会读取 `roy-loop`，先澄清目标/边界/验收标准，而不是直接开始写代码。
+
+### 更新
+
+```bash
+cd ~/.claude/skills/roy-loop 2>/dev/null || cd ~/.agents/skills/roy-loop 2>/dev/null || cd ~/.codex/skills/roy-loop
+git pull
+chmod +x scripts/*.sh hooks/*.sh
+```
+
+### 卸载
+
+```bash
+rm -rf ~/.claude/skills/roy-loop ~/.agents/skills/roy-loop ~/.codex/skills/roy-loop
 ```
 
 ### 其它 agent
