@@ -1,0 +1,10 @@
+version: 2
+trust_level: normal
+
+defaults:
+  max_rounds: 5
+  max_attempts_per_step: 2
+  max_run_hours: 4
+  spec_valid_days: 7
+  max_changed_files: 10
+  max_subagents: 3

@@ -1,0 +1,3 @@
+# git log --oneline --date=iso -- src/weather/forecast.js 的输出（新的在上面）
+bbb2222 2026-07-02 09:30:00 +0000 fix(weather): 修改预报数据解析逻辑
+aaa1111 2026-07-01 08:50:00 +0000 feat(weather): 接入 Open-Meteo 7 天数据

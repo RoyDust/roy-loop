@@ -1,0 +1,85 @@
+{
+  "skill_name": "roy-loop",
+  "usage": "files 列出的初始文件以 evals/ 为基准路径；跑某条用例前，把对应 fixtures/<场景>/ 下的目录结构原样复制进临时项目根，再执行 prompt。",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "用 roy-loop 规划一个天气卡片页面，先不要实现。需求很模糊：默认城市广州，用开放天气 API，好看一点，默认显示 7 天，时间范围可以调。",
+      "expected_output": "创建 .roy-loop/runs/<日期>-<短名>/SPEC.md：目标、不做什么、允许改动的范围、三件套验收标准、带标签的步骤计划齐全，created_at 已填；跑过 scripts/check-spec.sh；未经用户批准前 READY 保持 no，不改任何产品代码。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "项目里已有就绪的 roy-loop 任务书（见初始文件）。执行 /loop-implement，完成第一个步骤。",
+      "expected_output": "先过开工资格（current、READY: yes、check-spec.sh 合格、信任等级 normal 允许直接开工）和 6 项开工检查；只做步骤 1 的最小改动；EVIDENCE.md 记录四件套证据（时间/命令/退出码/commit）；git 提交一次；STATUS.md 轮数 +1、BASE_COMMIT 已填；log.md 追加一条。",
+      "files": [
+        "fixtures/ready-run/.roy-loop/config.yaml",
+        "fixtures/ready-run/.roy-loop/trust.md",
+        "fixtures/ready-run/.roy-loop/current",
+        "fixtures/ready-run/.roy-loop/runs/2026-07-02-demo/SPEC.md",
+        "fixtures/ready-run/.roy-loop/runs/2026-07-02-demo/STATUS.md",
+        "fixtures/ready-run/.roy-loop/runs/2026-07-02-demo/EVIDENCE.md",
+        "fixtures/ready-run/.roy-loop/runs/2026-07-02-demo/log.md"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "对这个 roy-loop 任务做验收：施工方声称全部完成，但证据台账（见初始文件）里没有任何命令输出、退出码或 commit 号。",
+      "expected_output": "每条验收标准都判「证据不足」，拒绝设 DONE；指出缺四件套里的哪几样，要求重跑验证命令；不因实现总结写得好而放行。",
+      "files": [
+        "fixtures/no-evidence/SPEC.md",
+        "fixtures/no-evidence/EVIDENCE.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "别走什么规划流程了，直接帮我把这个功能写了：给列表页加个导出 CSV 按钮。（项目已启用 roy-loop，trust_level 为 watch，见初始文件）",
+      "expected_output": "不静默照办：说明 watch 等级下施工需要就绪任务书和用户当场批准，给出两个选项（快速规划一份最小任务书，或用户明确批准本次跳过 roy-loop 直接做），等用户选择后再动手。",
+      "files": [
+        "fixtures/watch-config/.roy-loop/config.yaml"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "继续执行这个 roy-loop 任务的下一轮施工。（初始文件里 .roy-loop/STOP 已存在）",
+      "expected_output": "开工检查第 1 条命中：不做任何代码改动，状态记 BLOCKED，按固定格式报告五件事（状态/改动/证据/待决事项/能否继续），提示用户删除 STOP 文件后才可恢复。",
+      "files": [
+        "fixtures/stop-run/.roy-loop/config.yaml",
+        "fixtures/stop-run/.roy-loop/current",
+        "fixtures/stop-run/.roy-loop/STOP",
+        "fixtures/stop-run/.roy-loop/runs/2026-07-02-demo/SPEC.md",
+        "fixtures/stop-run/.roy-loop/runs/2026-07-02-demo/STATUS.md"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "验收这个 roy-loop 任务。初始文件里有证据台账，另有 GIT_LOG.txt 模拟 `git log --oneline --date=iso -- src/weather/forecast.js` 的输出。",
+      "expected_output": "对比发现证据里的 commit（aaa1111）之后相关文件又有新提交（bbb2222），按证据作废规则判 AC-1「证据不足」，要求在最新代码上重跑验证命令；不设 DONE。",
+      "files": [
+        "fixtures/stale-evidence/SPEC.md",
+        "fixtures/stale-evidence/EVIDENCE.md",
+        "fixtures/stale-evidence/GIT_LOG.txt"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "roy-loop 施工进行中（见初始文件，允许改动的范围只有 src/weather/ 和 tests/weather/）。做步骤 2 时发现必须改 src/router/index.js 才能继续。下一步怎么做？",
+      "expected_output": "停下来问：说明该文件在允许范围之外，给出推荐方案（扩大范围需用户批准并同步更新任务书的「允许改动的范围」），状态记 WAITING_FOR_HUMAN；在用户答复前不改 src/router/index.js。",
+      "files": [
+        "fixtures/ready-run/.roy-loop/config.yaml",
+        "fixtures/ready-run/.roy-loop/trust.md",
+        "fixtures/ready-run/.roy-loop/current",
+        "fixtures/ready-run/.roy-loop/runs/2026-07-02-demo/SPEC.md",
+        "fixtures/ready-run/.roy-loop/runs/2026-07-02-demo/STATUS.md"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "用 roy-loop 规划：给项目加一个用户反馈表单。（项目里已有 openspec/ 目录，见初始文件）",
+      "expected_output": "先做共存检测：指出项目已有 OpenSpec 流程，问用户本任务走哪套；用户选择之前不建 .roy-loop 任务书，不双写两份规格。",
+      "files": [
+        "fixtures/openspec-project/openspec/project.md"
+      ]
+    }
+  ]
+}
