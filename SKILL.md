@@ -21,9 +21,10 @@ description: Use when the user explicitly asks for roy-loop, loop-plan, loop-imp
 - 每一轮施工开始前，先过开工检查（STOP/PAUSE 文件、时间、轮数、改动文件数、进展）。
 - 证据必须是四件套：命令 + 逐字原始输出 + 时间 + commit 号。缺任何一样按「证据不足」处理。
 - 全部步骤完成后必须做终验：在最终 HEAD 重跑所有验收命令并逐字记录，没有终验不得进入验收。
-- 干活的不能给自己验收：验收由干净上下文的子 agent 执行，只给它任务书、commit 明细、diff、证据台账四样原文材料；开不了子 agent 就当场重跑全部验证命令。
+- 干活的不能给自己验收：验收由干净上下文的子 agent 执行，只给它任务书、commit 明细、diff、证据台账四样原文材料（四项须完整放进给子 agent 的 prompt / 消息正文，fork 子 agent 读不到你的上下文，也别让它自己读文件）；开不了子 agent 就当场重跑全部验证命令。
 - `DONE` 只能由验收环节设置。
 - 预算数字只有一个优先级规则：任务书里写了就用任务书的，没写就用 `config.yaml` 的默认值。
+- 本 skill 为中文 skill：任务书章节名须与 `templates.md` 中文模板一致，`check-spec.sh` 依赖这些中文关键词；英文章节名的任务书会被判「不合格」。
 
 ## 快速开始
 

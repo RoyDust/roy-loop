@@ -3,6 +3,9 @@
 # 用法: scripts/check-spec.sh <SPEC.md 路径>
 # 全部通过输出「结果: 合格」退出 0；否则列出所有问题，输出「结果: 不合格」退出 1。
 # 规划阶段把 READY 改成 yes 之前、施工开工之前，都必须跑本脚本。
+# 注意：本 skill 为中文 skill，任务书章节名必须与 references/templates.md 的中文模板一致
+#       （## 目标 / ## 不做什么 / ## 允许改动的范围 / ## 验收标准 / ## 步骤计划）。
+#       用英文章节名写的任务书会被判「缺少章节」而不合格——这是有意为之，非 bug。
 
 set -u
 
@@ -33,7 +36,7 @@ fi
 # 2. 必填章节存在且非空
 for SECTION in 目标 不做什么 允许改动的范围 验收标准 步骤计划; do
   if ! grep -q "^## ${SECTION}\$" "$SPEC"; then
-    err "缺少章节「## ${SECTION}」"
+    err "缺少章节「## ${SECTION}」（章节名须与 templates.md 中文模板一致）"
     continue
   fi
   LINES=$(awk -v s="## ${SECTION}" '$0==s{on=1;next} /^## /{on=0} on' "$SPEC" | grep -cv '^[[:space:]]*$')

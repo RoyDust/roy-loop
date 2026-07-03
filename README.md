@@ -94,6 +94,8 @@ rm -rf ~/.claude/skills/roy-loop ~/.agents/skills/roy-loop ~/.codex/skills/roy-l
 - 想停就 `touch .roy-loop/STOP`（立即）或 `touch .roy-loop/PAUSE`（干完手头一步）。
 - 斜杠命令 `/loop-plan`、`/loop-implement` 的草稿在 [references/commands.md](references/commands.md)，不自动安装。
 
+> **语言说明**：本 skill 为中文 skill，任务书须用中文章节名（与 `references/templates.md` 模板一致），`scripts/check-spec.sh` 依赖这些中文关键词；用英文章节名写的任务书会被判「不合格」。完整英文支持需要额外双语化脚本与模板，目前未做。
+
 ## 目录结构
 
 ```
